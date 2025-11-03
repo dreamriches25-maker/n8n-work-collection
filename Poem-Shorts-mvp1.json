@@ -1,5 +1,5 @@
 {
-  "name": "Peom Shorts",
+  "name": "Poem Shorts",
   "nodes": [
     {
       "parameters": {
@@ -9,48 +9,13 @@
       },
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        -992,
-        -1376
+        -4704,
+        192
       ],
       "typeVersion": 1,
-      "id": "9856eff9-c05f-4eb4-9368-9a7c48503206",
+      "id": "5d529f4f-971a-43ae-bb4d-7006ade90052",
       "name": "Sticky Note",
       "disabled": true
-    },
-    {
-      "parameters": {
-        "formTitle": "古诗词题目",
-        "formFields": {
-          "values": [
-            {
-              "fieldLabel": "请输入诗词标题"
-            },
-            {
-              "fieldLabel": "作者"
-            },
-            {
-              "fieldLabel": "类型",
-              "placeholder": "唐诗"
-            },
-            {
-              "fieldLabel": "文件夹名字"
-            },
-            {
-              "fieldLabel": "首句诗词内容"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 2.3,
-      "position": [
-        -704,
-        -304
-      ],
-      "id": "544dc38e-ff98-44c1-b919-29fc3ebba67e",
-      "name": "On form submission",
-      "webhookId": "6fe792f0-317a-4f7c-b40b-097156ecc168"
     },
     {
       "parameters": {
@@ -67,10 +32,10 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1,
       "position": [
-        2240,
-        -288
+        -736,
+        992
       ],
-      "id": "937fafa7-b6df-4bd8-8d0a-d946c2c0c2ee",
+      "id": "34e5f042-80b6-4931-9c55-79f135ac097a",
       "name": "Generate an image",
       "credentials": {
         "googlePalmApi": {
@@ -99,10 +64,10 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        2848,
-        -512
+        -128,
+        768
       ],
-      "id": "2399c408-4554-4903-9e57-796a42b7b087",
+      "id": "bf18141b-e5f5-4274-aa17-4951edfad3c3",
       "name": "Upload file",
       "credentials": {
         "googleDriveOAuth2Api": {
@@ -120,10 +85,10 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        1584,
-        -304
+        -1392,
+        976
       ],
-      "id": "966bade0-31fd-400e-94b8-d0086377a733",
+      "id": "6abbcd0c-56a6-43dc-ac1d-e9eaf43d2c8e",
       "name": "Split Out"
     },
     {
@@ -133,10 +98,10 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        1904,
-        -304
+        -1072,
+        976
       ],
-      "id": "c9534004-9ee0-4c0b-9870-eec05307fdc0",
+      "id": "0aad4e0c-c97d-4a32-bc35-12b5a4ef98dd",
       "name": "Loop Over Items"
     },
     {
@@ -146,10 +111,10 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        3152,
-        -288
+        192,
+        992
       ],
-      "id": "446305bc-1d97-45a0-a794-0e4b0f9e1337",
+      "id": "b4e3b3ac-b16c-4bb1-a5a1-88d088e314dc",
       "name": "Wait",
       "webhookId": "2daf14c5-2a71-4caf-97b4-1def0230a435"
     },
@@ -157,16 +122,16 @@
       "parameters": {
         "content": "## Image Generation\nThis part of workflow is aiming to generate image resources for short-form video\n* User provide poem title, autor, type, folder name\n* DeepSeek V3.1 generate video clip description\n* DeepSeek V3.1 generate image prompt based on video clip\n* Call Google Gemini 2.0 API to generate images based on image prompt",
         "height": 272,
-        "width": 4736,
+        "width": 5296,
         "color": 3
       },
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        -1264,
-        -336
+        -4704,
+        928
       ],
       "typeVersion": 1,
-      "id": "5961207e-22ae-4826-aa6b-bab57e9cfe85",
+      "id": "4b456e5e-6b08-4502-957b-a7b396c7b835",
       "name": "Sticky Note1",
       "disabled": true
     },
@@ -174,50 +139,17 @@
       "parameters": {
         "content": "## Video Generation Workflow\n* Form submission node to upload multiple images \n* SPlit node to separate images to single item\n* File conversion to convert image binary file to base64 string\n* Combine node to put all strings together as one item\n* Call MoneyPrinterPro API",
         "height": 464,
-        "width": 4752,
+        "width": 5328,
         "color": 6
       },
       "type": "n8n-nodes-base.stickyNote",
       "position": [
-        -1280,
-        208
+        -4720,
+        1488
       ],
       "typeVersion": 1,
-      "id": "56cf9003-d95e-4ffa-adaf-7fdf4539b2e3",
+      "id": "c7365fc5-a725-4f9a-bfbe-6317a13f4317",
       "name": "Sticky Note2"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "33e3dfb2-71df-4186-8372-75c18eba412c",
-              "leftValue": "={{ $json.data.progress}}",
-              "rightValue": 100,
-              "operator": {
-                "type": "number",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        2544,
-        352
-      ],
-      "id": "7449e1b9-5567-4a17-a760-bf45c8482d3f",
-      "name": "If"
     },
     {
       "parameters": {
@@ -225,16 +157,16 @@
         "url": "http://host.docker.internal:8080/api/v1/videos",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"video_subject\": \"{{ $node['On form submission'].json['请输入诗词标题'] }}\",\n  \"video_script\": \"{{ $node['On form submission'].json['请输入诗词标题'] }}，{{ $node['On form submission'].json['作者'] }}，{{$node['PoemContent'].json['output']}}\",\n  \"video_terms\": \"\",\n  \"video_aspect\": \"9:16\",\n  \"video_concat_mode\": \"sequential\",\n  \"video_transition_mode\": \"FadeIn\",\n  \"video_clip_duration\": 4,\n  \"video_count\": 1,\n  \"video_source\": \"local\",\n  \"video_materials\":{{ $json.imageListString }},\n  \"video_language\": \"zh\",\n  \"voice_name\": \"zh-CN-YunyangNeural-Male\",\n  \"voice_volume\": 1.0,\n  \"voice_rate\": 0.6,\n  \"bgm_type\": \"random\",\n  \"bgm_file\": \"\",\n  \"bgm_volume\": 0.2,\n  \"subtitle_enabled\": true,\n  \"subtitle_position\": \"bottom\",\n  \"custom_position\": 70.0,\n  \"font_name\": \"STHeitiMedium.ttc\",\n  \"text_fore_color\": \"#FFFFFF\",\n  \"text_background_color\": true,\n  \"font_size\": 60,\n  \"stroke_color\": \"#000000\",\n  \"stroke_width\": 1.5,\n  \"n_threads\": 2,\n  \"paragraph_number\": 1\n}",
+        "jsonBody": "={\n  \"video_subject\": \"{{ $node['Read Input Data from Sheet'].json['请输入诗词标题'] }}\",\n  \"video_script\": \"{{ $node['Read Input Data from Sheet'].json['请输入诗词标题'] }}，{{ $node['Read Input Data from Sheet'].json['作者'] }}，{{$node['PoemContent'].json['output']}}\",\n  \"video_terms\": \"\",\n  \"video_aspect\": \"9:16\",\n  \"video_concat_mode\": \"sequential\",\n  \"video_transition_mode\": \"FadeIn\",\n  \"video_clip_duration\": 4,\n  \"video_count\": 1,\n  \"video_source\": \"local\",\n  \"video_materials\":{{ $json.imageListString }},\n  \"video_language\": \"zh\",\n  \"voice_name\": \"zh-CN-YunyangNeural-Male\",\n  \"voice_volume\": 1.0,\n  \"voice_rate\": 0.6,\n  \"bgm_type\": \"random\",\n  \"bgm_file\": \"\",\n  \"bgm_volume\": 0.2,\n  \"subtitle_enabled\": true,\n  \"subtitle_position\": \"bottom\",\n  \"custom_position\": 70.0,\n  \"font_name\": \"STHeitiMedium.ttc\",\n  \"text_fore_color\": \"#FFFFFF\",\n  \"text_background_color\": true,\n  \"font_size\": 60,\n  \"stroke_color\": \"#000000\",\n  \"stroke_width\": 1.5,\n  \"n_threads\": 2,\n  \"paragraph_number\": 1\n}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        848,
-        352
+        -1776,
+        1632
       ],
-      "id": "31ef44be-4ad7-4011-953c-b07ed46bf454",
+      "id": "0310c13b-811b-44f4-acf2-5d246708e85b",
       "name": "Call MoneyPrinterTurbo API "
     },
     {
@@ -244,10 +176,10 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1552,
-        352
+        -1424,
+        1632
       ],
-      "id": "43442c1b-3304-4897-81b3-09df3db7630d",
+      "id": "c1df99cc-7217-4b99-88cd-0aeb61386710",
       "name": "Pause 10 Seconds",
       "webhookId": "ddf55a55-a39e-41b3-9148-669b889ac3e6"
     },
@@ -259,10 +191,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2064,
-        352
+        -912,
+        1632
       ],
-      "id": "54049ba1-fc95-4f57-8efb-2e7c7a632b5f",
+      "id": "648485a3-86b8-4c41-9375-5dce7d7e0f71",
       "name": "Check Job Status and Progress"
     },
     {
@@ -273,10 +205,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2864,
-        336
+        -112,
+        1616
       ],
-      "id": "385baad9-561b-4f0a-9bcc-082116a1ca5c",
+      "id": "a3935ffc-4788-4415-80c3-16b57f7410e4",
       "name": "Download the Video"
     },
     {
@@ -290,25 +222,25 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 2.2,
       "position": [
-        768,
-        -304
+        -2208,
+        976
       ],
-      "id": "155f4add-2a3b-4da8-a847-c8115f2dba71",
+      "id": "19da53ac-1b15-40dd-bb22-45e0770109ac",
       "name": "AI Generate Images Prompts based on Video Clips"
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "=我想将{{ $node['On form submission'].json['作者'] }}的{{ $node['On form submission'].json['请输入诗词标题'] }}这首{{ $node['On form submission'].json['类型'] }}({{ $node['On form submission'].json['首句诗词内容'] }})制作成短视频，根据词的内容帮我生成分镜脚本，分镜要求精辟简练，只要表达诗词内容就可以了，不要随意发挥诗词没有表达的场景，但也要准确，充分展示出诗词的字面全部内容和意思.",
+        "text": "=我想将{{ $node['Read Input Data from Sheet'].json['作者'] }}的{{ $node['Read Input Data from Sheet'].json['请输入诗词标题'] }}这首{{ $node['Read Input Data from Sheet'].json['类型'] }}({{ $node['Read Input Data from Sheet'].json['首句诗词内容'] }})制作成短视频，根据词的内容帮我生成分镜脚本，分镜要求精辟简练，只要表达诗词内容就可以了，不要随意发挥诗词没有表达的场景，但也要准确，充分展示出诗词的字面全部内容和意思.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 2.2,
       "position": [
-        384,
-        -304
+        -2592,
+        976
       ],
-      "id": "a6b1e868-a3e1-4aa3-aa37-c11e5d6a0cbe",
+      "id": "59a21dbb-20c5-4e05-a51b-888a96464d74",
       "name": "AI Generate Video Clips Prompt"
     },
     {
@@ -354,10 +286,10 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        672,
-        -528
+        -2304,
+        752
       ],
-      "id": "5cb304d9-b0f2-49d7-8f83-64e3f7178cdc",
+      "id": "7f83ead6-faab-4182-8305-854110c90e46",
       "name": "Save Video Prompt to Sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -410,10 +342,10 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1120,
-        -512
+        -1856,
+        768
       ],
-      "id": "ba9b8dde-afb5-4dc4-ae81-a9c92d94eced",
+      "id": "36018e83-892e-4d66-bf7a-c36c7d711fb0",
       "name": "Save Image Prompt to Sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -430,51 +362,51 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1280,
-        -304
+        -1696,
+        976
       ],
-      "id": "dc039de0-c8fc-4649-ad93-bdb60ef01ce9",
+      "id": "9f5f1da5-bb37-4b5a-9f86-26a81ce238ce",
       "name": "Extract Prompt from AI Output"
     },
     {
       "parameters": {
-        "jsCode": "// 获取当前项\nconst currentItem = $input.item;\n\n// 从 Loop Over Items 节点获取当前批次信息\nconst loopContext = $node['Loop Over Items'].context;\n\n// 计算当前序号（已处理的项数 + 1）\nconst sequence = loopContext.currentRunIndex + 1;\n\n// 获取诗词名称（从表单输入）\nlet poemName = '';\ntry {\n  poemName = $node['On form submission'].json['请输入诗词标题'];\n  \n  // 清理文件名中的非法字符\n  if (poemName) {\n    poemName = poemName.replace(/[\\s\\/\\\\:*?\"<>|]/g, '-');\n  } else {\n    throw new Error('诗词标题为空');\n  }\n} catch (error) {\n  console.error('错误：无法获取诗词名称', error);\n  throw new Error('请确保已输入诗词标题');\n}\n\n// 获取文件夹名字\nlet poemDir = '';\ntry {\n  poemDir = $node['On form submission'].json['文件夹名字'];\n  \n  if (!poemDir) {\n    throw new Error('文件夹名字为空');\n  }\n} catch (error) {\n  console.error('错误：无法获取文件夹名字', error);\n  throw new Error('请确保已输入文件夹名字');\n}\n\n// 添加数据\ncurrentItem.json.sequence = sequence;\ncurrentItem.json.poemName = poemName;\ncurrentItem.json.poemDir = poemDir;\n\nreturn currentItem;"
+        "jsCode": "// 获取当前项\nconst currentItem = $input.item;\n\n// 从 Loop Over Items 节点获取当前批次信息\nconst loopContext = $node['Loop Over Items'].context;\n\n// 计算当前序号（已处理的项数 + 1）\nconst sequence = loopContext.currentRunIndex + 1;\n\n// 获取诗词名称（从表单输入）\nlet poemName = '';\ntry {\n  poemName = $node['Read Input Data from Sheet'].json['请输入诗词标题'];\n  \n  // 清理文件名中的非法字符\n  if (poemName) {\n    poemName = poemName.replace(/[\\s\\/\\\\:*?\"<>|]/g, '-');\n  } else {\n    throw new Error('诗词标题为空');\n  }\n} catch (error) {\n  console.error('错误：无法获取诗词名称', error);\n  throw new Error('请确保已输入诗词标题');\n}\n\n// 获取文件夹名字\nlet poemDir = '';\ntry {\n  poemDir = $node['Read Input Data from Sheet'].json['文件夹名字'];\n  \n  if (!poemDir) {\n    throw new Error('文件夹名字为空');\n  }\n} catch (error) {\n  console.error('错误：无法获取文件夹名字', error);\n  throw new Error('请确保已输入文件夹名字');\n}\n\n// 添加数据\ncurrentItem.json.sequence = sequence;\ncurrentItem.json.poemName = poemName;\ncurrentItem.json.poemDir = poemDir;\n\nreturn currentItem;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2560,
-        -288
+        -416,
+        992
       ],
-      "id": "a5f9ae9c-f35e-457e-8d89-db7b72cb62bb",
+      "id": "a7dd05e7-a36d-44f7-8838-232c560d151f",
       "name": "Create Sequence Number for File Name"
     },
     {
       "parameters": {
         "operation": "write",
-        "fileName": "=/mnt/{{$node['On form submission'].json['文件夹名字']}}/{{ $json.sequence }}-{{ $json.poemName }}.{{ $json.fileExtension }}",
+        "fileName": "=/mnt/{{$node['Read Input Data from Sheet'].json['文件夹名字']}}/{{ $json.sequence }}-{{ $json.poemName }}.{{ $json.fileExtension }}",
         "options": {}
       },
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "position": [
-        2864,
-        -288
+        -112,
+        992
       ],
-      "id": "e34ea479-2fc5-439b-b58e-f0218f61b99a",
+      "id": "18c1af59-eb4b-4b93-bc17-c8b84d3d548f",
       "name": "Read/Write Files from Disk"
     },
     {
       "parameters": {
-        "command": "=mkdir -p \"/mnt/{{ $('On form submission').item.json['文件夹名字'] }}\""
+        "command": "=mkdir -p \"/mnt/{{ $node['Read Input Data from Sheet'].json['文件夹名字'] }}\""
       },
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        -176,
-        -304
+        -3152,
+        976
       ],
-      "id": "e25dba8e-0cb5-457b-bc52-7789f480af18",
+      "id": "431c40aa-a8d5-415c-bffa-9e240e020244",
       "name": "Create Subfolder for Images"
     },
     {
@@ -484,23 +416,23 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1232,
-        -32
+        -1744,
+        1248
       ],
-      "id": "95f0277d-dd63-4055-90f1-fb26ebede596",
+      "id": "637fdc70-8f1c-4846-bdc1-5a184cab2f6f",
       "name": "Check All Resource Files"
     },
     {
       "parameters": {
-        "jsCode": "// ✅ 从指定节点读取 stdout，避免被中间节点覆盖\nconst stdout = $node[\"Check All Resource Files\"].json.stdout;\n\n// ✅ 从表单节点读取 peomDir\nconst folderName =\n  $input.first().json.peomDir ||\n  $node[\"On form submission\"].json.peomDir ||\n  'unknown_folder';\n\n// ✅ 读取 duration 配置\nconst durationConfig = $input.first().json.durationConfig || {};\nconst defaultDuration = durationConfig.default || 5;\n\n// ✅ 检查 stdout\nif (!stdout || stdout.trim() === '') {\n  throw new Error(`在 /mnt/${folderName} 中没有找到图片文件`);\n}\n\n// ✅ 生成图片数组\nconst filePaths = stdout\n  .trim()\n  .split('\\n')\n  .filter(path => path && path.trim());\n\nconst imageArray = filePaths.map((filePath, index) => {\n  const apiPath = filePath.trim().replace('/mnt/', '/app/n8n_shared/');\n  const fileName = apiPath.split('/').pop();\n\n  let duration = defaultDuration;\n  if (durationConfig.byFileName && durationConfig.byFileName[fileName]) {\n    duration = durationConfig.byFileName[fileName];\n  } else if (durationConfig.byIndex && durationConfig.byIndex[index] !== undefined) {\n    duration = durationConfig.byIndex[index];\n  } else if (Array.isArray(durationConfig.durations) && durationConfig.durations[index] !== undefined) {\n    duration = durationConfig.durations[index];\n  }\n\n  return {\n    provider: \"local\",\n    url: apiPath,\n    duration,\n  };\n});\n\nreturn [{\n  json: {\n    images: imageArray,\n    imageListString: JSON.stringify(imageArray, null, 2),\n    totalImages: imageArray.length,\n    folderName,\n  },\n}];"
+        "jsCode": "// ✅ 从指定节点读取 stdout，避免被中间节点覆盖\nconst stdout = $node[\"Check All Resource Files\"].json.stdout;\n\n// ✅ 从表单节点读取 peomDir\nconst folderName =\n  $input.first().json.peomDir ||\n  $node[\"Read Input Data from Sheet\"].json.peomDir ||\n  'unknown_folder';\n\n// ✅ 读取 duration 配置\nconst durationConfig = $input.first().json.durationConfig || {};\nconst defaultDuration = durationConfig.default || 5;\n\n// ✅ 检查 stdout\nif (!stdout || stdout.trim() === '') {\n  throw new Error(`在 /mnt/${folderName} 中没有找到图片文件`);\n}\n\n// ✅ 生成图片数组\nconst filePaths = stdout\n  .trim()\n  .split('\\n')\n  .filter(path => path && path.trim());\n\nconst imageArray = filePaths.map((filePath, index) => {\n  const apiPath = filePath.trim().replace('/mnt/', '/app/n8n_shared/');\n  const fileName = apiPath.split('/').pop();\n\n  let duration = defaultDuration;\n  if (durationConfig.byFileName && durationConfig.byFileName[fileName]) {\n    duration = durationConfig.byFileName[fileName];\n  } else if (durationConfig.byIndex && durationConfig.byIndex[index] !== undefined) {\n    duration = durationConfig.byIndex[index];\n  } else if (Array.isArray(durationConfig.durations) && durationConfig.durations[index] !== undefined) {\n    duration = durationConfig.durations[index];\n  }\n\n  return {\n    provider: \"local\",\n    url: apiPath,\n    duration,\n  };\n});\n\nreturn [{\n  json: {\n    images: imageArray,\n    imageListString: JSON.stringify(imageArray, null, 2),\n    totalImages: imageArray.length,\n    folderName,\n  },\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1936,
-        -32
+        -1040,
+        1248
       ],
-      "id": "2b123f44-92d9-4f59-b218-3d88ced39264",
+      "id": "bd8cbe44-4ca0-42a7-abbe-4e43a845fc2f",
       "name": "Create Request Body"
     },
     {
@@ -512,67 +444,41 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 2.2,
       "position": [
-        -512,
-        -304
+        -3488,
+        976
       ],
-      "id": "d9e3a47f-1488-4842-a820-7ff20bb2d34e",
+      "id": "87c816ac-9805-46d8-af31-9c48bd3a5451",
       "name": "PoemContent"
     },
     {
       "parameters": {
         "operation": "write",
-        "fileName": "=/mnt/{{$node['On form submission'].json['文件夹名字']}}/{{ $node['On form submission'].json['请输入诗词标题'] }}.mp4",
+        "fileName": "=/mnt/{{$node['Read Input Data from Sheet'].json['文件夹名字']}}/{{ $node['Read Input Data from Sheet'].json['请输入诗词标题'] }}.mp4",
         "dataPropertyName": "=data",
         "options": {}
       },
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "position": [
-        3152,
-        336
+        192,
+        1616
       ],
-      "id": "f57a18cd-4982-46dd-8bda-70c1b3ca0e48",
+      "id": "3da6ee9e-5d18-4ff6-9831-efc4fb215953",
       "name": "Write Video to Local Directory"
     },
     {
       "parameters": {
-        "resource": "video",
-        "operation": "upload",
-        "title": "={{$node['On form submission'].json['请输入诗词标题'] }} - 诗意东方-Poetic East·AI Vision",
-        "regionCode": "CA",
-        "categoryId": "24",
-        "options": {
-          "description": "={{ $node['Generate Video Description'].json.output }}"
-        }
-      },
-      "type": "n8n-nodes-base.youTube",
-      "typeVersion": 1,
-      "position": [
-        3584,
-        816
-      ],
-      "id": "b7116103-2829-4354-a259-e42bbb2506ba",
-      "name": "Upload a video",
-      "credentials": {
-        "youTubeOAuth2Api": {
-          "id": "lRwCUwWMdvNh7nuF",
-          "name": "YouTube account - talesteller"
-        }
-      }
-    },
-    {
-      "parameters": {
         "promptType": "define",
-        "text": "=简要介绍一下这首{{ $node['On form submission'].json['作者'] }}的{{ $node['On form submission'].json['请输入诗词标题'] }} ({{ $node['On form submission'].json['首句诗词内容'] }})，作为YouTube短视频的description描述",
+        "text": "=简要介绍一下这首{{ $node['Read Input Data from Sheet'].json['作者'] }}的{{ $node['Read Input Data from Sheet'].json['请输入诗词标题'] }} ({{ $node['Read Input Data from Sheet'].json['首句诗词内容'] }})，作为YouTube短视频的description描述",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 2.2,
       "position": [
-        0,
-        -304
+        -2976,
+        976
       ],
-      "id": "aaa8c599-3e37-425a-b382-dc656519865f",
+      "id": "501ea57f-4286-475b-8827-781b164c5921",
       "name": "Generate Video Description"
     },
     {
@@ -583,10 +489,10 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
       "typeVersion": 1,
       "position": [
-        144,
-        48
+        -2832,
+        1328
       ],
-      "id": "4f960aa8-4ca6-4ec9-af7a-6e9d8601a0da",
+      "id": "292d7749-1feb-4428-a6a1-8dc0ceff76fb",
       "name": "OpenRouter DeepSeek V3.1",
       "credentials": {
         "openRouterApi": {
@@ -617,15 +523,110 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        3376,
-        336
+        416,
+        1616
       ],
-      "id": "43082053-72b2-4837-bfeb-e33836925c9b",
+      "id": "85c46dc2-0cac-4a01-9d24-c1917ac3042d",
       "name": "Upload To Google Drive ",
       "credentials": {
         "googleDriveOAuth2Api": {
           "id": "dv9cv6h0TrG0ry0Y",
           "name": "Google Drive-talesteller"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"durationConfig\": {\n    \"default\": 3,\n    \"byIndex\": {\n      \"0\":4\n    }\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1408,
+        1248
+      ],
+      "id": "329c7d4a-562f-4946-b8c5-dfd31deb4cd7",
+      "name": "durationConfig"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -4048,
+        976
+      ],
+      "id": "5fdd2625-6236-4967-a4c2-5b9f025ee15a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "content": "## Video Validation Approval Upload\n* Send the owner email with the video download link and approval/decline button\n* If declined, then stop workflow\n* If approved, then continue to execute workflow\n* Workflow for approved branch: \n  * Read file from Docker container local disk as binary file\n  * Upload video binary file to YouTube\n  * Update complete flag to be 1 for the peom in this video\n",
+        "height": 224,
+        "width": 5360
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -4752,
+        2240
+      ],
+      "typeVersion": 1,
+      "id": "4ad00e9a-4910-436e-a92a-fe1ace129d00",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1cjkHcv19eUuTv3eburLpCvPW2CKA29U4Rn-fpidykss",
+          "mode": "list",
+          "cachedResultName": "Chinese-Poem-List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cjkHcv19eUuTv3eburLpCvPW2CKA29U4Rn-fpidykss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "唐诗",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cjkHcv19eUuTv3eburLpCvPW2CKA29U4Rn-fpidykss/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "完成标签",
+              "lookupValue": "0"
+            }
+          ]
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          },
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3776,
+        976
+      ],
+      "id": "7a21643c-0c74-42ca-b9cc-c14e5e12adba",
+      "name": "Read Input Data from Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6Pz0OCFk8ypUWAhK",
+          "name": "Google Sheet-talesteller"
         }
       }
     },
@@ -652,11 +653,11 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        2880,
-        832
+        -2800,
+        2304
       ],
-      "id": "8ac99905-7492-484a-9d78-0baece4b8fa1",
-      "name": "Send message and wait for response",
+      "id": "6ff4332e-fd08-428b-981e-e99459da58f6",
+      "name": "Send Validation Email for Approval",
       "webhookId": "c5cbdf8b-a58b-48b4-8e52-c03703144247",
       "credentials": {
         "gmailOAuth2": {
@@ -664,6 +665,39 @@
           "name": "Gmail account-talesteller"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "33e3dfb2-71df-4186-8372-75c18eba412c",
+              "leftValue": "={{ $json.data.progress}}",
+              "rightValue": 100,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -432,
+        1632
+      ],
+      "id": "6b174155-d204-4adb-b1ad-2f7a9b7df297",
+      "name": "If-Video Generation Status"
     },
     {
       "parameters": {
@@ -693,43 +727,183 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3104,
-        832
+        -2560,
+        2304
       ],
-      "id": "9e19baa7-992c-4cda-ba31-a09b8a52d882",
-      "name": "If1"
+      "id": "b1132017-1a70-47c2-9a9e-519e146b1463",
+      "name": "If-Approval or Decline"
     },
     {
       "parameters": {
-        "fileSelector": "=/mnt/{{ $node['On form submission'].json['文件夹'] }}/{{ $node['On form submission'].json['标题'] }}.mp4",
+        "fileSelector": "=/mnt/{{ $node['Read Input Data from Sheet'].json['文件夹名字'] }}/{{ $node['Read Input Data from Sheet'].json['请输入诗词标题'] }}.mp4",
         "options": {
           "fileExtension": ".mp4",
-          "fileName": "={{ $node['On form submission'].json['标题'] }}"
+          "fileName": "={{ $node['Read Input Data from Sheet'].json['请输入诗词标题'] }}"
         }
       },
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "position": [
-        3376,
-        816
+        -2288,
+        2288
       ],
-      "id": "2f285f67-3a68-4f9f-8369-14925c298a29",
-      "name": "Read/Write Files from Disk1"
+      "id": "61a5a605-9514-4128-af71-94cd20caceb4",
+      "name": "Read Video File from Local Disk"
     },
     {
       "parameters": {
-        "mode": "raw",
-        "jsonOutput": "{\n  \"durationConfig\": {\n    \"default\": 2,\n    \"byIndex\": {\n      \"0\": 2,\n      \"5\": 1\n    }\n  }\n}\n",
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{$node['Read Input Data from Sheet'].json['请输入诗词标题'] }} - 诗意东方-Poetic East·AI Vision",
+        "regionCode": "CA",
+        "categoryId": "24",
+        "options": {
+          "description": "={{ $node['Generate Video Description'].json.output }}"
+        }
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        -2080,
+        2288
+      ],
+      "id": "665ca430-8f7a-4095-8dcb-31db6a172d9d",
+      "name": "Upload The video",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "lRwCUwWMdvNh7nuF",
+          "name": "YouTube account - talesteller"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1cjkHcv19eUuTv3eburLpCvPW2CKA29U4Rn-fpidykss",
+          "mode": "list",
+          "cachedResultName": "Chinese-Poem-List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cjkHcv19eUuTv3eburLpCvPW2CKA29U4Rn-fpidykss/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "唐诗",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cjkHcv19eUuTv3eburLpCvPW2CKA29U4Rn-fpidykss/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $node['Read Input Data from Sheet'].json.row_number }}",
+            "完成标签": "1"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "序号",
+              "displayName": "序号",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "请输入诗词标题",
+              "displayName": "请输入诗词标题",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "作者",
+              "displayName": "作者",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "类型",
+              "displayName": "类型",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "文件夹名字",
+              "displayName": "文件夹名字",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "首句诗词内容",
+              "displayName": "首句诗词内容",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "完成标签",
+              "displayName": "完成标签",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
         "options": {}
       },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
       "position": [
-        1568,
-        -32
+        -1872,
+        2288
       ],
-      "id": "31a4b40f-e37c-4e17-bac6-4dcb375d8e0c",
-      "name": "durationConfig"
+      "id": "e6d1cbc2-f6ac-4d86-b7b8-27fe480fbed9",
+      "name": "Update Flag row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6Pz0OCFk8ypUWAhK",
+          "name": "Google Sheet-talesteller"
+        }
+      }
     }
   ],
   "pinData": {
@@ -749,17 +923,6 @@
     ]
   },
   "connections": {
-    "On form submission": {
-      "main": [
-        [
-          {
-            "node": "PoemContent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Generate an image": {
       "main": [
         [
@@ -811,29 +974,6 @@
         ]
       ]
     },
-    "Upload file": {
-      "main": [
-        []
-      ]
-    },
-    "If": {
-      "main": [
-        [
-          {
-            "node": "Download the Video",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Pause 10 Seconds",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Call MoneyPrinterTurbo API ": {
       "main": [
         [
@@ -860,7 +1000,7 @@
       "main": [
         [
           {
-            "node": "If",
+            "node": "If-Video Generation Status",
             "type": "main",
             "index": 0
           }
@@ -908,11 +1048,6 @@
             "index": 0
           }
         ]
-      ]
-    },
-    "Save Video Prompt to Sheet": {
-      "main": [
-        []
       ]
     },
     "Extract Prompt from AI Output": {
@@ -1049,41 +1184,7 @@
       "main": [
         [
           {
-            "node": "Send message and wait for response",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send message and wait for response": {
-      "main": [
-        [
-          {
-            "node": "If1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "If1": {
-      "main": [
-        [
-          {
-            "node": "Read/Write Files from Disk1",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        []
-      ]
-    },
-    "Read/Write Files from Disk1": {
-      "main": [
-        [
-          {
-            "node": "Upload a video",
+            "node": "Send Validation Email for Approval",
             "type": "main",
             "index": 0
           }
@@ -1100,18 +1201,102 @@
           }
         ]
       ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read Input Data from Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Input Data from Sheet": {
+      "main": [
+        [
+          {
+            "node": "PoemContent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Validation Email for Approval": {
+      "main": [
+        [
+          {
+            "node": "If-Approval or Decline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If-Video Generation Status": {
+      "main": [
+        [
+          {
+            "node": "Download the Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pause 10 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If-Approval or Decline": {
+      "main": [
+        [
+          {
+            "node": "Read Video File from Local Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Video File from Local Disk": {
+      "main": [
+        [
+          {
+            "node": "Upload The video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload The video": {
+      "main": [
+        [
+          {
+            "node": "Update Flag row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "dbbc532e-0804-4d44-8e73-27f666e61a50",
+  "versionId": "1b3ca188-bf41-4868-ae86-7bf7f051615d",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ddac341991085351e928d1e255bf1a309fc39806f32adb9626dd27268ae885da"
   },
-  "id": "6kWrUAzuZvEuP6zJ",
+  "id": "AONun9QpyTqrLx5V",
   "tags": [
     {
       "createdAt": "2025-09-18T18:56:00.228Z",
